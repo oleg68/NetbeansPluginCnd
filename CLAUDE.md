@@ -86,7 +86,7 @@ Modified or repackaged upstream files keep the ASF header and get `Modifications
 
 Releases are published on GitHub and in Maven Central (only the NBM, as `io.github.nbplugins:netbeans-plugin-cnd-nbm`), from [nbplugins/NetbeansPluginCnd](https://github.com/nbplugins/NetbeansPluginCnd) (`.github/workflows/build.yml`, `build-scripts/autotag.sh`); the scheme is that of [NetbeansPluginKotlin](https://github.com/nbplugins/NetbeansPluginKotlin).
 
-CI computes the version from git tags: the base tag `MAJOR.MINOR` plus the commit count, or the last release tag `MAJOR.MINOR.N` plus the commits after it. The POMs hold `MAJOR.MINOR.PATCH-SNAPSHOT`, of which CI reads only `MAJOR.MINOR`. A release starts with patch `0`. To build a package with a new version, raise the patch number to what CI would give the next commit, keep `-SNAPSHOT` and leave the POMs at that version. CI does not commit the version of a release. Change the version only with Maven, never by hand:
+CI computes the version from git tags: the base tag `MAJOR.MINOR` plus the commit count, or the last release tag `MAJOR.MINOR.N` plus the commits after it. The POMs hold `MAJOR.MINOR.PATCH-SNAPSHOT`, of which CI reads only `MAJOR.MINOR`. A release starts with patch `0`. A package built locally to be installed in an IDE needs a higher patch number (the last one) than the released and installed versions, otherwise the IDE does not update the plugin: before the build raise it to what CI would give the next commit, keep `-SNAPSHOT`, and commit the POMs with that version in a commit of its own, without a `CHANGELOG.md` bullet. CI does not commit the version of a release. Change the version only with Maven, never by hand:
 
     mvn versions:set -DnewVersion=0.2.0-SNAPSHOT -DgenerateBackupPoms=false
 
